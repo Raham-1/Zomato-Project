@@ -1,45 +1,10 @@
 name: Deploy Workflow
 
 on:
-  push:
-    paths: 
-      - 'src/**'
-      
-  workflow_call:
-    inputs:
-      environment:
-        required: false
-        type: string
-        default: staging
-      deploy_tests:
-        required: false
-        type: boolean
-        default: true
-      node-version:
-        required: false
-        type: string
-        default: '20'
+  push: 
+    branches: [master]
   workflow_dispatch:
-    inputs:
-      environment:
-        description: 'Select Target environment'
-        required: true
-        default: 'staging'
-        type: choice
-        options:
-          - development
-          - staging
-          - production
-      deploy_tests:
-        description: 'Run integration tests?'
-        required: false
-        type: boolean
-        default: true
-      node-version:
-        description: 'Node version'
-        required: false
-        default: '20'
-        type: string
+
 
 jobs:
   build:
@@ -51,7 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ inputs.node-version }}
+          node-version: 22
 
       - name: Install dependencies
         run: npm ci
@@ -59,10 +24,8 @@ jobs:
       - name: Build
         run: npm run build
 
-  test:
-    needs: build
-    if: ${{ inputs.deploy_tests == true }}
-    runs-on: ubuntu-latest
-    steps:
       - name: Test
         run: echo "test"
+
+      - name: Deploy
+        run: echo "code is deployed"
