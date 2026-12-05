@@ -39,7 +39,7 @@ jobs:
         run: echo "test"
 
       - name: Deploy
-        run: echo "code is deployed"
+        run: echo "code is deployed
 
       - name: Rollback
         if: failure()
