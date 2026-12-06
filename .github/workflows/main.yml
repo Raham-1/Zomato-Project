@@ -2,11 +2,31 @@
 name: Deploy Workflow
 
 on:
-  push:
-    branches:
-      - master
-      - main
   workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Target deployment environment'
+        required: true
+        type: choice
+        default: 'staging'
+        options:
+          - development
+          - staging
+          - production
+      branch:
+        description: 'select one branch'
+        required: true
+        default: 'master'
+        type: choice
+        options:
+          - master
+          - main
+          - dev
+      version_tag:
+        description: 'Release tag to deploy'
+        required: true
+        type: string
+        
 
 permissions:
   contents: read
